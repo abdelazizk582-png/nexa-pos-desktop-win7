@@ -1,0 +1,35 @@
+name: Build Nexa POS (Windows 7 - 32 bit)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        run: npm install
+      - name: Build installer (ia32 / Electron 22)
+        run: npx electron-builder --win --ia32 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-POS-Win7-32bit
+          path: dist/*.exe
+      - name: Attach to GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.exe
