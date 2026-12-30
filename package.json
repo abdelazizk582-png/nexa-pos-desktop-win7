@@ -1,0 +1,37 @@
+{
+  "name": "nexa-pos-desktop-win7",
+  "version": "1.0.0",
+  "description": "Nexa POS — تطبيق ويندوز (نسخة ويندوز 7 / 32 بت)",
+  "author": "Nexa POS",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --ia32 --publish never"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.nexa.pos",
+    "productName": "Nexa POS",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "offline.html", "build/**/*"],
+    "npmRebuild": false,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [{ "target": "nsis", "arch": ["ia32"] }],
+      "artifactName": "Nexa_POS_Setup_Win7_32bit_${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Nexa POS",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
